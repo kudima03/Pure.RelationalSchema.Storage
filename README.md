@@ -48,13 +48,36 @@ dotnet add package Pure.RelationalSchema.Storage
 
 ## Usage
 
+`Row` and `StoredSchemaDataset` take `IReadOnlyDictionary` instances keyed by `IColumn` and `ITable`. The Pure `Column` and `Table` implementations throw `NotSupportedException` from `GetHashCode()`, so a `System.Collections.Generic.Dictionary` keyed by them throws as soon as you add an entry. Use `Pure.Collections.Generic.Dictionary`, which takes a hash factory, together with `ColumnHash` and `TableHash` from [`Pure.RelationalSchema.HashCodes`](https://github.com/kudima03/Pure.RelationalSchema.HashCodes):
+
+```bash
+dotnet add package Pure.Collections.Generic --version 0.1.0-preview.3.1.0
+dotnet add package Pure.RelationalSchema.HashCodes --version 3.4.0
+```
+
 ```csharp
-IString value = ...;   // from Pure.Primitives.Abstractions
-IColumn column = ...;  // from Pure.RelationalSchema.Abstractions
+using System.Collections.Generic;
+using Pure.Collections.Generic;
+using Pure.RelationalSchema.HashCodes;
+
+IString value = ...;                      // from Pure.Primitives.Abstractions
+IColumn column = ...;                     // from Pure.RelationalSchema.Abstractions
+ITable table = ...;                       // from Pure.RelationalSchema.Abstractions
+ISchema schema = ...;                     // from Pure.RelationalSchema.Abstractions
+IStoredTableDataSet tableDataset = ...;   // from Pure.RelationalSchema.Storage.Abstractions
 
 Cell cell = new Cell(value);
-Row row = new Row(new Dictionary<IColumn, ICell> { [column] = cell });
+Row row = new Row(
+    new Dictionary<KeyValuePair<IColumn, ICell>, IColumn, ICell>(
+        [new KeyValuePair<IColumn, ICell>(column, cell)],
+        x => x.Key,
+        x => x.Value,
+        x => new ColumnHash(x)));
 StoredSchemaDataset dataset = new StoredSchemaDataset(
     schema,
-    new Dictionary<ITable, IStoredTableDataSet> { [table] = tableDataset });
+    new Dictionary<KeyValuePair<ITable, IStoredTableDataSet>, ITable, IStoredTableDataSet>(
+        [new KeyValuePair<ITable, IStoredTableDataSet>(table, tableDataset)],
+        x => x.Key,
+        x => x.Value,
+        x => new TableHash(x)));
 ```
