@@ -51,7 +51,7 @@ jobs:
         hide_complexity: false
         indicators: true
         output: both
-        thresholds: "${{ env.COVERAGE_WARNING_THRESHOLD }} ${{ env.COVERAGE_THRESHOLD }}"
+        thresholds: "${{ env.COVERAGE_THRESHOLD }} ${{ env.COVERAGE_WARNING_THRESHOLD }}"
     - name: Add Coverage PR Comment
       uses: marocchino/sticky-pull-request-comment@v3
       continue-on-error: true
