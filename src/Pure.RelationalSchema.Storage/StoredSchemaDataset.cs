@@ -52,6 +52,11 @@ public sealed record StoredSchemaDataset : IStoredSchemaDataSet
         return GetEnumerator();
     }
 
+    public bool Equals(StoredSchemaDataset? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override string ToString()
     {
         throw new NotSupportedException();

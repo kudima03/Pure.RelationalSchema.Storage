@@ -12,6 +12,11 @@ public sealed record Row : IRow
 
     public IReadOnlyDictionary<IColumn, ICell> Cells { get; }
 
+    public bool Equals(Row? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override string ToString()
     {
         throw new NotSupportedException();
