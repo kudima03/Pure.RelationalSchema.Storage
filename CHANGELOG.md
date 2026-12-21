@@ -6,6 +6,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on `Cell`, `Row`
+  and `StoredSchemaDataset`, as `GetHashCode` and `ToString` already did.
+  Previously, two instances holding equal values could silently compare as
+  different. This also affects `==` and `!=` between two different instances,
+  `x == null` on a non-null variable (use `x is null` instead), and APIs that
+  call `Equals` internally, such as `List<T>.Contains`.
+- Updated `Pure.RelationalSchema.Storage.Abstractions` to
+  `0.1.0-preview.4.3.0`.
+
 ## [0.1.0-preview.8.1.0] — 2026-11-11
 
 ### Added

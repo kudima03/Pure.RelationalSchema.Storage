@@ -12,6 +12,11 @@ public sealed record Cell : ICell
 
     public IString Value { get; }
 
+    public bool Equals(Cell? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override string ToString()
     {
         throw new NotSupportedException();

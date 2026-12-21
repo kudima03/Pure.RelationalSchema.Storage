@@ -25,11 +25,11 @@ This is a **concrete implementation NuGet library** — three `sealed record` ty
 - `Row` — implements `IRow`; holds an `IReadOnlyDictionary<IColumn, ICell>` mapping schema columns to cells
 - `StoredSchemaDataset` — implements `IStoredSchemaDataSet`; an `IReadOnlyDictionary<ITable, IStoredTableDataSet>` bound to an `ISchema`
 
-`ToString()` and `GetHashCode()` throw `NotSupportedException` on all three types — hash code computation is the responsibility of companion packages.
+`Equals()`, `GetHashCode()` and `ToString()` throw `NotSupportedException` on all three types — equality and hash code computation is the responsibility of companion packages.
 
 **Multi-targeting:** net7.0, net8.0, net9.0, net10.0, net11.0. `IsAotCompatible = true` — no reflection-based APIs may be introduced.
 
-**No `EnablePackageValidation`** is configured on this library.
+**Package validation** is enabled (`EnablePackageValidation`) against the baseline version set in the `.csproj`.
 
 **Publishing:** triggered by pushing a semver tag (e.g. `1.2.3`). The tag becomes the `PackageVersion`. The package is published to both GitHub Packages and NuGet.org.
 

@@ -199,6 +199,48 @@ public sealed record StoredSchemaDatasetTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredSchemaDataset(
+                new RandomSchema(),
+                new Dictionary<ITable, ITable, IStoredTableDataSet>(
+                    [],
+                    x => x,
+                    x => new FakeTableDataset(x, []),
+                    x => new TableHash(x)
+                )
+            ).Equals(
+                new StoredSchemaDataset(
+                    new RandomSchema(),
+                    new Dictionary<ITable, ITable, IStoredTableDataSet>(
+                        [],
+                        x => x,
+                        x => new FakeTableDataset(x, []),
+                        x => new TableHash(x)
+                    )
+                )
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new StoredSchemaDataset(
+                new RandomSchema(),
+                new Dictionary<ITable, ITable, IStoredTableDataSet>(
+                    [],
+                    x => x,
+                    x => new FakeTableDataset(x, []),
+                    x => new TableHash(x)
+                )
+            ).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
